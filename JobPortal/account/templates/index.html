@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo">
+            <img class="img1" src="{% static 'JPlogo.jpg' %}" alt="Logo" height="40">
+        </div>
+        
+        <div class="nav-links">
+            <a href="{% url 'empaccount' %}">Employers / Post Job</a>
+        </div>
+    </div>
+
+    <form action="{% url 'createaccount' %}" method="POST">
+        {% csrf_token %}
+        <div class="img2">
+            <img src="{% static 'JPimg1.jpg' %}" alt="job image">
+        </div>
+        
+        <h2>Welcome to Job Portal!</h2>
+        <p>Create an account or sign in to see your personalised job recommendations.</p>
+        <button id="submit"> Get Started </button>
+        <h4>Already Registered? Click <a class="a2" href="{% url 'login' %}">Sign in</a> to continue</h4>
+    </form>
+    <footer class="fixed">
+        &copy Job Portal 2025 | <a class="a1" href="#">Terms</a>
+    </footer>
+</body>
+</html>

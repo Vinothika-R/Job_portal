@@ -1,0 +1,14 @@
+tkinter project
+
+get() -> stores input object into a var which can be print or displayed in future( like getting input from user) 
+
+cursor() & cursor.execute()  # which executes the mysql queries and stores the result
+
+commit() -- will do the changes
+
+pack() -- layout arrange widgets relative to each other
+tk.tk()-- basic layout
+pady -- size of widget
+
+main loop() -- crucial for running gui
+its an infinite loop that listens for events like, button clicks enter ok.

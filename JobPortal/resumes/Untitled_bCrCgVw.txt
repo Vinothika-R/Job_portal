@@ -1,0 +1,30 @@
+
+
+f name text
+l name text
+Mobile No number
+mail id email
+password password
+confirm password password
+gender dropdown
+qualification dropdown
+degree dropdown
+
+cgpa number
+college name text
+field:desired job title drop down
+
+experience fresher or experience drop down
+years of experience in applicable drop down
+
+mini salary numbers
+preferred job location dropdown
+job type temp, perm, internship, full-time, part-time dropdown
+work schedule- dropdown
+m to f
+morn
+even
+night,rotational,fixed,overnight
+desired work setting-remote,hybrid,in-person
+
+

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .application-card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .application-card h3 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        .application-card p {
+            margin: 6px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .cover-letter {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f5f9;
+            border-left: 4px solid #007bff;
+            border-radius: 6px;
+            font-style: italic;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .empty-msg {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 16px;
+            color: #777;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>My Applications</h2>
+
+    {% for app in applications %}
+        <div class="application-card">
+            <h3>{{ app.job.title }} at {{ app.job.company }}</h3>
+            <p><strong>Location:</strong> {{ app.job.location }}</p>
+            <p><strong>Applied on:</strong> {{ app.applied_at }}</p>
+            
+            {% if app.cover_letter %}
+                <div class="cover-letter">
+                    {{ app.cover_letter }}
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p class="empty-msg">You haven’t applied for any jobs yet.</p>
+    {% endfor %}
+
+    <div class="back-link">
+        <a href="{% url 'job_list' %}">← Back to Job Listings</a>
+    </div>
+</div>
+
+</body>
+</html>

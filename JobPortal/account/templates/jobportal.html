@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2c3e50; }
+        form { margin-bottom: 20px; }
+        input, select, button { padding: 8px; margin-right: 8px; }
+        .job-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        h2 { margin: 0; color: #333; }
+        .meta { color: #555; font-size: 14px; }
+        .mt-2{font-size: small;}
+        .apply-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .apply-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo">
+            <img class="img1" src="{% static 'JPlogo.jpg' %}" alt="Logo" height="40"></div>
+        
+        <form method="get">
+        <div class="search-container">
+            <select name="title">
+                <option value="">Job Title</option>
+                {% for t in titles %}
+                    <option value="{{ t }}" {% if request.GET.title == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+          
+            <select name="company">
+                <option value="">All Companies</option>
+                {% for c in companies %}
+                    <option value="{{ c }}" {% if request.GET.company == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        
+            <select name="job_type">
+                <option value="">All Types</option>
+                <option value="FT" {% if request.GET.job_type == "FT" %}selected{% endif %}>Full-time</option>
+                <option value="PT" {% if request.GET.job_type == "PT" %}selected{% endif %}>Part-time</option>
+                <option value="CT" {% if request.GET.job_type == "CT" %}selected{% endif %}>Contract</option>
+                <option value="IN" {% if request.GET.job_type == "IN" %}selected{% endif %}>Intern</option>
+            </select>
+        
+            <select name="location">
+                <option value="">All Locations</option>
+                {% for l in locations %}
+                    <option value="{{ l }}" {% if request.GET.location == l %}selected{% endif %}>{{ l }}</option>
+                {% endfor %}
+            </select>
+        
+            <button type="submit">Filter</button>
+            <a href="{% url 'job_list' %}"><button type="button">Reset</button></a>
+
+         </form>
+         
+        </div>
+        <div class="user-info">
+            Welcome, {{ user.fullname}} <br>
+            Email: {{ user.email }}
+        </div>
+        <div class="nav-links">
+             <a href= "{% url 'my_applications' %}" >Applied Job</a>
+        </div>
+    </div>
+
+     <h1>Available Jobs</h1>
+
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="job-card">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="job-title"><strong>Title:</strong>{{ job.title }}</div>
+                        <div class="company-name"><strong>Company:</strong>{{ job.company }}</div>
+                        <div class="job-meta"><strong>Location:</strong>{{ job.location }} • {{ job.get_job_type_display }}</div>
+                    </div>
+                    <div>
+                        {% if job.salary %}
+                            <span class="badge-custom"><strong>Salary:</strong> ₹ {{ job.salary }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="mt-2"><strong>Job Description:</strong>{{ job.description|truncatewords:500 }}</p>
+                <small class="text-muted">Posted on {{ job.posted_at|date:"M d, Y" }}</small>
+                <a href= "{% url 'apply_job' job.id %}" class="apply-btn">Apply Now</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs available right now.</p>
+    {% endif %}
+
+</body>
+</html>
+
+
+    

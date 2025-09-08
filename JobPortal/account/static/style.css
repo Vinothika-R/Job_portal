@@ -1,0 +1,256 @@
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.required{
+    color: red;
+}
+.register-container{
+    width: 500px;
+    padding: 30px;
+    background-color: rgb(244, 244, 244);
+    border-radius: 10px;
+    margin: auto;
+}
+
+.register-container{
+    h3,p{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+
+.register-container input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+
+.register-container select{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+textarea.des{
+    width: 500px;
+    height: 100px;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+input[type="file"] {
+  margin: 10px 0;
+}
+.register-container button{
+    display: block;              
+    margin: 10px auto; 
+    width: auto;
+    padding: 10px 20px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.register-container button:hover {
+    background: #357abd;
+}
+.Details-container{
+    width: 500px;
+    padding: 30px;
+    background-color: rgb(244, 244, 244);
+    border-radius: 10px;
+    margin: auto;
+}
+.Details-container{
+    h3,p{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+.Details-container input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+.Details-container select{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.Details-container button{
+    display: block;
+    margin: 10px auto;
+    width: auto;
+    padding: 10px 20px;
+    background: #4a90e2;
+    color: rgb(242, 238, 238);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.Details-container button:hover {
+    background: #357abd;
+}
+.ex{
+    font-size: small;
+    font-family: Arial, sans-serif;
+}
+.login-container{
+    width: 500px;
+    padding: 30px;
+    background-color: rgb(244, 244, 244);
+    border-radius: 10px;
+    margin: auto;
+}
+.login-container{
+    h3,p{
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+.login-container input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid gray;
+}
+.login-container button{
+    display: block;
+    margin: 10px auto;
+    width: auto;
+    padding: 10px 30px;
+    background: #4a90e2;
+    color: rgb(242, 238, 238);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.login-container button:hover {
+    background: #357abd;
+}
+.img1{
+    width: 80px;        
+    height: auto;        
+    display: block; 
+    border-radius: 50%;
+    object-fit: cover;    
+}
+h4 {
+    text-align: center;
+    font-size: medium;
+    margin-top: 10px;
+}
+.a2 {
+    font-size: large;
+    color: blue;
+    text-decoration: none;
+}
+.a2:hover {
+    text-decoration: underline;
+}
+.img2{
+    background-color: rgb(208, 207, 205);
+    width:auto;
+    height: auto;
+    text-align: center;            
+}
+h2{
+    text-align: center;
+    color: hsl(0, 5%, 23%);
+}
+p{
+    text-align: center;
+    font-size: x-large;
+}
+button{
+    display: block;
+    margin: 10px auto;
+    width: auto;
+    padding: 10px 30px;
+    background: #4a90e2;
+    color: rgb(242, 238, 238);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: blue;
+}
+.fixed{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+} 
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+.search-container input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.search-container button {
+    background: blue;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.nav-links a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: blue;
+    font-weight: bold;
+}
+.user-info {
+    font-size: 16px;
+}
+
+.job-card { 
+    border: 1px solid #ddd; 
+    padding: 15px; 
+    margin-bottom: 20px; 
+    border-radius: 5px; 
+}
+h2 { 
+    margin-top: 0; 
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+}
+th, td { 
+    padding: 8px; 
+    border: 1px solid #ccc; 
+    text-align: left; 
+}
+th { 
+    background: #f2f2f2; }
